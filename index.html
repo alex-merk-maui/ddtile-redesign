@@ -55,13 +55,8 @@
   .hero{position:relative;min-height:clamp(720px,100vh,980px);display:flex;align-items:flex-end;padding:130px 0 72px}
   .hero::before{content:"";position:absolute;inset:0;background:url(assets/img/IMG-20230910-WA0014.jpg) center 40%/cover}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.55) 0%,rgba(18,17,16,.25) 40%,rgba(18,17,16,.95) 100%)}
-  .hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:end}
-  .hero h1{font-size:clamp(48px,7vw,104px);max-width:12ch;margin:22px 0 26px}
-  .qform{background:rgba(18,17,16,.78);backdrop-filter:blur(14px);border:1px solid rgba(201,166,107,.35);padding:32px;display:grid;gap:14px}
-  .qform h3{font-size:30px;margin-bottom:2px}
-  .qform .sub{font-size:14px;color:var(--muted);margin-bottom:6px}
-  .qform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .qform textarea{min-height:70px}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .hero h1{font-size:clamp(48px,8vw,112px);max-width:12ch;margin:22px 0 26px}
   select{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 16px var(--sans);padding:10px 0;outline:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brass) 50%),linear-gradient(-45deg,transparent 50%,var(--brass) 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
   select:focus{border-color:var(--brass)}
   select option{background:var(--surface)}
@@ -136,8 +131,7 @@
 
   @media (max-width:960px){
     .links a:not(.btn){display:none}
-    .hero .wrap{grid-template-columns:1fr;gap:40px}
-    .hero{padding-top:120px}
+    .hero{min-height:0;padding:150px 0 64px}
     .facts .wrap{grid-template-columns:repeat(2,1fr)}
     .fact:nth-child(3){border-left:0;padding-left:0}
     .fact{border-top:1px solid var(--line)}
@@ -153,8 +147,6 @@
     .logo small{display:none}
     .fact b{font-size:32px}
     form{padding:28px 20px}
-    .qform{padding:24px 18px}
-    .qform .row{grid-template-columns:1fr}
     .rv article{padding:26px}
   }
 </style>
@@ -190,21 +182,10 @@
       <h1>Custom tile works, <em>set by hand.</em></h1>
       <p>Remodels and new construction using the most up-to-date technology and materials. Licensed and insured, with over 20 years of general construction background.</p>
       <div class="ctas">
-        <a href="#services" class="btn btn-fill">Explore our work</a>
-        <a href="tel:530-979-7885" class="btn btn-ghost">Call 530-979-7885</a>
+        <a href="#contact" class="btn btn-fill">Get a quote</a>
+        <a href="#services" class="btn btn-ghost">Explore our work</a>
       </div>
     </div>
-    <form class="qform" id="quote" data-quote-form>
-      <h3>Request a free quote</h3>
-      <p class="sub">Tell us about your project — we’ll get back to you shortly.</p>
-      <div class="row">
-        <label>Your name<input required autocomplete="name"></label>
-        <label>Phone or email<input required></label>
-      </div>
-      <label>Project type<select data-cat-select><option value="">Choose…</option></select></label>
-      <label>Message<textarea placeholder="e.g. Replace our tub with a walk-in shower"></textarea></label>
-      <button class="btn btn-fill">Send request</button>
-    </form>
   </div>
 </section>
 
@@ -302,10 +283,11 @@
         <div><span>Location</span><b>Truckee, CA</b></div>
       </div>
     </div>
-    <form class="reveal">
-      <label>Your name<input required></label>
-      <label>Email address<input type="email" required></label>
-      <label>Your message<textarea required></textarea></label>
+    <form class="reveal" id="quote" data-quote-form>
+      <label>Your name<input required autocomplete="name"></label>
+      <label>Phone or email<input required></label>
+      <label>Project type<select data-cat-select><option value="">Choose…</option></select></label>
+      <label>Your message<textarea placeholder="e.g. Replace our tub with a walk-in shower"></textarea></label>
       <button class="btn btn-fill">Send message</button>
     </form>
   </div>
