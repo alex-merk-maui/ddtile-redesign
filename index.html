@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDTile — Custom Tile Works · Truckee & North Tahoe</title>
+<meta name="description" content="Custom tile installation for remodels and new construction in Truckee and North Tahoe. Licensed and insured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/projects.css">
+<style>
+  :root{
+    --bg:#121110; --surface:#1b1917; --line:#2e2a26; --text:#eee8de; --muted:#a59c8e;
+    --brass:#c9a66b; --brass-2:#e2c592;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:Inter, system-ui, sans-serif;
+    --wrap:1200px;
+    /* shared gallery */
+    --g-bg:#161412; --g-card:#121110; --g-text:var(--text); --g-muted:var(--muted); --g-line:var(--line);
+    --g-accent:var(--brass); --g-accent-text:#16130f; --g-radius:0px; --g-btn-radius:0px; --g-display:var(--serif);
+    --g-title-weight:500; --g-title-size:26px; --g-title-ls:0; --g-chip:#1f1c19; --g-chip-on:var(--brass); --g-chip-on-text:#16130f;
+    --g-chip-border:1px solid var(--line); --g-ph-radius:0px; --g-gap:14px;
+  }
+  .pbtn,.ptab{font-family:var(--sans);letter-spacing:.06em}
+  .pbtn{text-transform:uppercase;font-size:13px;letter-spacing:.14em}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .eyebrow{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(36px,5vw,60px)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--brass);transition:.25s}
+  .btn-fill{background:var(--brass);color:#16130f}
+  .btn-fill:hover{background:var(--brass-2);border-color:var(--brass-2)}
+  .btn-ghost:hover{background:rgba(201,166,107,.12)}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s, border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(18,17,16,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo svg{width:44px;height:44px}
+  .logo b{display:block;font:600 22px/1 var(--serif);letter-spacing:.12em}
+  .logo small{display:block;font:500 10px/1 var(--sans);letter-spacing:.3em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+  .links{display:flex;gap:36px;align-items:center;font-size:14px;letter-spacing:.06em}
+  .links a:not(.btn){color:var(--muted);transition:color .2s}
+  .links a:not(.btn):hover{color:var(--text)}
+  .links .btn{padding:12px 20px}
+
+  /* hero */
+  .hero{position:relative;min-height:clamp(720px,100vh,980px);display:flex;align-items:flex-end;padding:130px 0 72px}
+  .hero::before{content:"";position:absolute;inset:0;background:url(assets/img/IMG-20230910-WA0014.jpg) center 40%/cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.55) 0%,rgba(18,17,16,.25) 40%,rgba(18,17,16,.95) 100%)}
+  .hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:end}
+  .hero h1{font-size:clamp(48px,7vw,104px);max-width:12ch;margin:22px 0 26px}
+  .qform{background:rgba(18,17,16,.78);backdrop-filter:blur(14px);border:1px solid rgba(201,166,107,.35);padding:32px;display:grid;gap:14px}
+  .qform h3{font-size:30px;margin-bottom:2px}
+  .qform .sub{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .qform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qform textarea{min-height:70px}
+  select{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 16px var(--sans);padding:10px 0;outline:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brass) 50%),linear-gradient(-45deg,transparent 50%,var(--brass) 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  select:focus{border-color:var(--brass)}
+  select option{background:var(--surface)}
+  .also{margin-top:36px;color:var(--muted);font-size:15px}
+  .also a{color:var(--text);border-bottom:1px solid var(--brass);margin:0 4px}
+  .also a:hover{color:var(--brass-2)}
+  .hero h1 em{color:var(--brass-2)}
+  .hero p{max-width:520px;color:#d8d0c3;font-size:18px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+  .facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .fact{padding:34px 24px;border-left:1px solid var(--line)}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{display:block;font:500 40px/1 var(--serif);color:var(--brass-2)}
+  .fact span{display:block;margin-top:10px;font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+
+  section{padding:120px 0}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .about figure{position:relative}
+  .about figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+  .about figure::after{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--brass);z-index:-1}
+  .about h2{margin:20px 0 28px}
+  .about p{color:var(--muted);margin-bottom:18px}
+  .about p.lead{color:var(--text);font:500 24px/1.4 var(--serif)}
+
+  /* services */
+  .services{background:var(--surface)}
+  .services-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+  .services-head p{max-width:420px;color:var(--muted)}
+
+  /* gallery */
+  .gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:24px}
+
+  /* reviews */
+  .reviews{background:var(--surface)}
+  .rating{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px}
+  .stars{color:var(--brass-2);letter-spacing:4px;font-size:18px}
+  .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+  .rv article{border:1px solid var(--line);padding:36px;display:flex;flex-direction:column;gap:22px;background:var(--bg)}
+  .rv q{font:500 22px/1.45 var(--serif);quotes:"“" "”"}
+  .rv footer{margin-top:auto;font-size:13px;color:var(--muted);letter-spacing:.06em}
+  .rv footer b{display:block;color:var(--text);font-weight:600;letter-spacing:0;font-size:15px}
+
+  /* why tile */
+  .why{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+  .why p{color:var(--muted);margin-bottom:18px}
+  .why blockquote{font:500 clamp(28px,3.4vw,42px)/1.25 var(--serif);border-left:2px solid var(--brass);padding-left:32px}
+
+  /* contact */
+  .contact{position:relative;padding:140px 0}
+  .contact::before{content:"";position:absolute;inset:0;background:url(assets/img/IMG-20231219-WA0029.jpg) center/cover;opacity:.18}
+  .contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .contact h2{margin:20px 0 24px}
+  .contact .info{display:grid;gap:22px;margin-top:40px}
+  .contact .info div span{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .contact .info div a,.contact .info div b{font:500 30px/1.3 var(--serif)}
+  form{background:rgba(18,17,16,.85);border:1px solid var(--line);padding:44px;display:grid;gap:18px}
+  label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  input,textarea{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 16px var(--sans);padding:10px 0;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus{border-color:var(--brass)}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{justify-content:center;margin-top:10px;cursor:pointer}
+
+  .foot{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--muted)}
+  .foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .links a:not(.btn){display:none}
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .hero{padding-top:120px}
+    .facts .wrap{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(3){border-left:0;padding-left:0}
+    .fact{border-top:1px solid var(--line)}
+    .fact:nth-child(-n+2){border-top:0}
+    .about,.why,.contact .wrap{grid-template-columns:1fr;gap:56px}
+    .about figure::after{inset:16px -12px -16px 16px}
+    .rv{grid-template-columns:1fr}
+    .services-head,.gallery-head{flex-direction:column;align-items:start}
+    section{padding:88px 0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .logo small{display:none}
+    .fact b{font-size:32px}
+    form{padding:28px 20px}
+    .qform{padding:24px 18px}
+    .qform .row{grid-template-columns:1fr}
+    .rv article{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="DDTile home">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" stroke="#c9a66b" stroke-width="1.2"/>
+        <rect x="6" y="6" width="32" height="32" stroke="#c9a66b" stroke-width=".6" opacity=".5"/>
+        <path d="M11 13h5.5a9 9 0 0 1 0 18H11z" stroke="#e2c592" stroke-width="1.6"/>
+        <path d="M33 13h-5.5a9 9 0 0 0 0 18H33z" stroke="#e2c592" stroke-width="1.6"/>
+        <path d="M22 6v32" stroke="#c9a66b" stroke-width=".6" opacity=".5"/>
+      </svg>
+      <span><b>DDTILE</b><small>Custom Tile Works</small></span>
+    </a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#reviews">Reviews</a>
+      <a href="tel:530-979-7885" class="btn btn-ghost">530-979-7885</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Serving Truckee — North Tahoe</span>
+      <h1>Custom tile works, <em>set by hand.</em></h1>
+      <p>Remodels and new construction using the most up-to-date technology and materials. Licensed and insured, with over 20 years of general construction background.</p>
+      <div class="ctas">
+        <a href="#services" class="btn btn-fill">Explore our work</a>
+        <a href="tel:530-979-7885" class="btn btn-ghost">Call 530-979-7885</a>
+      </div>
+    </div>
+    <form class="qform" id="quote" data-quote-form>
+      <h3>Request a free quote</h3>
+      <p class="sub">Tell us about your project — we’ll get back to you shortly.</p>
+      <div class="row">
+        <label>Your name<input required autocomplete="name"></label>
+        <label>Phone or email<input required></label>
+      </div>
+      <label>Project type<select data-cat-select><option value="">Choose…</option></select></label>
+      <label>Message<textarea placeholder="e.g. Replace our tub with a walk-in shower"></textarea></label>
+      <button class="btn btn-fill">Send request</button>
+    </form>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>20+</b><span>Years in construction</span></div>
+    <div class="fact"><b>5.0</b><span>Google rating</span></div>
+    <div class="fact"><b>100%</b><span>Licensed &amp; insured</span></div>
+    <div class="fact"><b>1 of 1</b><span>Every project is unique</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <figure class="reveal"><img src="assets/img/IMG-20231219-WA0017.jpg" alt="Glass walk-in shower with large-format grey tile"></figure>
+    <div class="reveal">
+      <span class="eyebrow">Every project is unique</span>
+      <h2>Perfection is our standard.</h2>
+      <p class="lead">We specialize in transforming spaces through meticulous craftsmanship and exceptional design.</p>
+      <p>Whether you’re looking to revamp a kitchen, bathroom, or living area, DDTile delivers flawless installations that combine elegance with durability. We take pride in our attention to detail, ensuring that every tile is precisely placed to enhance the aesthetic of your home or business.</p>
+      <p>From custom designs to intricate patterns, we work with you to bring your vision to life with high-end quality using only the finest materials. At DDTile, customer satisfaction is our priority.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div><span class="eyebrow">What we do</span><h2 style="margin-top:20px">Remodels &amp;<br>new construction</h2></div>
+      <p>Remodels include demolition, space functional conversion, and replacing a tub with a walk-in shower stall. Tap any service to see the projects.</p>
+    </div>
+    <div data-pcats class="reveal"></div>
+    <p class="also reveal">We also do
+      <a href="#" data-open-cat="showers">steam showers</a>·<a href="#" data-open-cat="floors">heated floors</a>·<a href="#" data-open-cat="feature">backsplashes</a>·<a href="#" data-open-cat="bathrooms">walls &amp; ceilings</a>·<a href="#" data-open-cat="floors">stairs</a>
+    </p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <div><span class="eyebrow">Previous projects</span><h2 style="margin-top:20px">Project gallery</h2></div>
+      <a href="#quote" class="btn btn-ghost">Start your project</a>
+    </div>
+    <div data-pgal="12" class="reveal"></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Client words</span>
+      <h2 style="margin:20px 0 18px">What homeowners say</h2>
+      <div class="rating"><span class="stars">★★★★★</span> 5.0 of 5 on Google · 12 reviews</div>
+    </div>
+    <div class="rv reveal">
+      <article>
+        <q>Dan is awesome. He did my entire bathroom — a large walk-in shower, heated floor and tile wainscoting. It is flawless.</q>
+        <footer><b>David Klipper</b>Google review</footer>
+      </article>
+      <article>
+        <q>Dan took great care to select and to orient each tile to minimize height transitions and color and texture variations. It looks fabulous!</q>
+        <footer><b>Steve Peck</b>Natural slate floor</footer>
+      </article>
+      <article>
+        <q>Dan has re-modelled 3 of my bathrooms in Truckee and the result has consistently raised the bar. His customer obsession is top notch.</q>
+        <footer><b>Albert Chua</b>Three bathroom remodels</footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why">
+    <div class="reveal">
+      <span class="eyebrow">Why tile?</span>
+      <h2 style="margin-top:20px">A smart, long-term investment.</h2>
+    </div>
+    <div class="reveal">
+      <blockquote>Beauty, durability and ease of care — in one material.</blockquote>
+      <p style="margin-top:32px">Tile is one of the most practical and versatile materials for residential and commercial spaces. It resists wear, moisture and stains, ensuring long-lasting performance in kitchens, bathrooms and entryways. It is easy to clean and offers a hygienic surface that resists mold and bacteria.</p>
+      <p>Available in a wide variety of styles, colors and textures, tile fits any aesthetic, from classic to modern — and with excellent thermal conductivity, it pairs perfectly with energy-efficient heated floors.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Request a quote</span>
+      <h2>Let’s talk about your space.</h2>
+      <p style="color:var(--muted);max-width:440px">Tell us about your project and we’ll get back to you with next steps and an estimate.</p>
+      <div class="info">
+        <div><span>Phone</span><a href="tel:530-979-7885">530-979-7885</a></div>
+        <div><span>Location</span><b>Truckee, CA</b></div>
+      </div>
+    </div>
+    <form class="reveal">
+      <label>Your name<input required></label>
+      <label>Email address<input type="email" required></label>
+      <label>Your message<textarea required></textarea></label>
+      <button class="btn btn-fill">Send message</button>
+    </form>
+  </div>
+</section>
+
+<div class="foot"><div class="wrap"><span>© 2026 DDTile · Custom Tile Works</span><span>Truckee · North Tahoe · Licensed / Insured</span></div></div>
+
+<script src="assets/projects.js"></script>
+<script>
+  const h=document.querySelector('header');
+  const onScroll=()=>h.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
